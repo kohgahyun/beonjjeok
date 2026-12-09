@@ -322,7 +322,7 @@ nav button[aria-current=page] span.i{background:var(--sun)}
 <script>
 {
 const DEMO=/*DEMO*/false;
-const BUILD=/*BUILD*/'20261209225821';
+const BUILD=/*BUILD*/'20261209230251';
 const SB_URL='https://kbzjmxnndyqxqigcbsvg.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtiempteG5uZHlxeHFpZ2Nic3ZnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5NzEzNzgsImV4cCI6MjExMTU0NzM3OH0.2aGc7CtojU0HloWgU5f82VtbX-O652rDX4InousqtvI';
 const DAY=864e5,TRASH_DAYS=30;
@@ -757,6 +757,7 @@ async function sync(){
     let changed=false;
     for(const w of rows){
       if(!meta.pulled||new Date(w.up)>new Date(meta.pulled))meta.pulled=w.up;
+      if(graves.some(g=>g.id===w.id))continue; // 이 기기에서 지운 것: 서버에도 지울 차례라 다시 넣지 않아요
       const d=w.data||{},li=items.findIndex(x=>x.id===w.id),bi=bundles.findIndex(x=>x.id===w.id);
       const l=li>=0?items[li]:bi>=0?bundles[bi]:null;
       if(l&&hash(JSON.stringify(l))!==meta.synced[w.id])continue; // 이 기기에서 고친 게 먼저
