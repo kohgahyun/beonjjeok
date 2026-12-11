@@ -55,9 +55,9 @@ button:disabled{cursor:default}
 .hd{display:flex;align-items:center;gap:6px;margin-bottom:8px}
 .logo{font:400 32px/1.05 "Black Han Sans",sans-serif;letter-spacing:-.02em}
 .hd span{font-size:14px;font-weight:600;margin-left:auto}
-.capcard{background:var(--card);border-radius:18px;padding:12px 14px 14px;box-shadow:0 1px 0 rgba(0,0,0,.07)}
-.tawrap{position:relative}
-.capcard textarea{width:100%;border:0;background:none;resize:none;font-size:19px;line-height:1.5;min-height:112px;outline:none;padding:2px 50px 2px 0;display:block}
+.capcard{background:var(--card);border-radius:18px;padding:12px 14px 14px;box-shadow:0 1px 0 rgba(0,0,0,.07);flex:1;display:flex;flex-direction:column}
+.tawrap{position:relative;flex:1;display:flex;flex-direction:column}
+.capcard textarea{width:100%;border:0;background:none;resize:none;font-size:19px;line-height:1.5;min-height:150px;flex:1;outline:none;padding:2px 50px 2px 0;display:block}
 .capstar{position:absolute;right:-4px;top:-6px;width:44px;height:44px;border-radius:50%;border:0;background:none;display:grid;place-items:center;color:var(--mute)}
 .capstar .ic{width:24px;height:24px}
 .capstar[aria-pressed=true] .ic{color:var(--idea);fill:var(--sun);stroke:var(--idea)}
@@ -322,7 +322,7 @@ nav button[aria-current=page] span.i{background:var(--sun)}
 <script>
 {
 const DEMO=/*DEMO*/false;
-const BUILD=/*BUILD*/'20261209230251';
+const BUILD=/*BUILD*/'20261211182144';
 const SB_URL='https://kbzjmxnndyqxqigcbsvg.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtiempteG5uZHlxeHFpZ2Nic3ZnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5NzEzNzgsImV4cCI6MjExMTU0NzM3OH0.2aGc7CtojU0HloWgU5f82VtbX-O652rDX4InousqtvI';
 const DAY=864e5,TRASH_DAYS=30;
