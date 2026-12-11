@@ -19,7 +19,7 @@
 --sun:light-dark(#ffd43b,#2a240d);--field:light-dark(#ffd43b,#16140c);
 --bg:light-dark(#fbfaf5,#131210);--card:light-dark(#ffffff,#1e1c17);
 --ink:light-dark(#17150f,#f3f0e6);--mute:light-dark(#6c6757,#a7a08e);
---line:light-dark(#e8e3d4,#302c23);--stbg:light-dark(#fdf5dc,#26220f);--stln:light-dark(#efdfa6,#4a4020);--hl:light-dark(#ffe066,#6a5500);
+--line:light-dark(#e8e3d4,#302c23);--stbg:light-dark(#fdf5dc,#26220f);--stln:light-dark(#efdfa6,#4a4020);--tagc:light-dark(#7d7358,#b5ab91);--hl:light-dark(#ffe066,#6a5500);
 --idea:light-dark(#b07d00,#ffd43b);--insight:light-dark(#2459d6,#7fa6ff);
 --aha:light-dark(#d9411f,#ff8566);--q:light-dark(#0b8a67,#45d3a6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -77,7 +77,7 @@ button:disabled{cursor:default}
 .tagin{display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-height:42px;border:1px solid var(--line);border-radius:12px;padding:4px 8px;background:var(--card);margin:0 0 8px}
 .tagin input{flex:1;min-width:8em;border:0;background:none;font-size:16px;height:32px;outline:none;padding:0 4px}
 .tagin input::placeholder{color:var(--mute)}
-.tchip{display:inline-flex;align-items:center;height:28px;padding:0 0 0 9px;border-radius:7px;background:color-mix(in oklab,var(--insight) 12%,var(--card));color:var(--insight);font-size:13px;font-weight:700;white-space:nowrap}
+.tchip{display:inline-flex;align-items:center;height:28px;padding:0 0 0 9px;border-radius:7px;background:color-mix(in oklab,var(--tagc) 13%,var(--card));color:var(--tagc);font-size:13px;font-weight:700;white-space:nowrap}
 .tchip button{border:0;background:none;color:inherit;width:26px;height:28px;font-size:16px;line-height:1;padding:0}
 .tagwrap{display:flex;align-items:flex-start;gap:2px}
 #cap-pal .tagwrap,#ed-pal .tagwrap{margin:0 -10px 8px 0}
@@ -85,18 +85,18 @@ button:disabled{cursor:default}
 .tagbox{flex:1;display:flex;flex-wrap:wrap;gap:4px;max-height:60px;overflow:hidden}
 .tagwrap.all .tagbox{max-height:none}
 .tagb{display:inline-flex;align-items:center;height:28px;border:1px solid var(--line);border-radius:8px;background:var(--card);white-space:nowrap}
-.tgo{border:0;background:none;height:100%;padding:0 0 0 7px;font-size:12.5px;font-weight:600;color:var(--insight)}
+.tgo{border:0;background:none;height:100%;padding:0 0 0 7px;font-size:12.5px;font-weight:600;color:var(--tagc)}
 .tgo em{font-style:normal;color:var(--mute);margin-left:2px;font-weight:500;font-size:11px}
 .tdel{border:0;background:none;width:19px;height:100%;display:grid;place-items:center;color:var(--mute);padding:0}
 .tdel .ic{width:10px;height:10px}
-.tagb.on{background:var(--insight);border-color:var(--insight)}
+.tagb.on{background:var(--tagc);border-color:var(--tagc)}
 .tagb.on .tgo,.tagb.on .tgo em,.tagb.on .tdel{color:var(--bg)}
 .tmore{width:30px;height:30px}
 .tmore .ic{transition:transform .2s}
 .tagwrap.all .tmore .ic{transform:rotate(180deg)}
 #cap-ai{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}
 #cap-ai:empty{display:none}
-.aibtn{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px;border:1px dashed color-mix(in oklab,var(--insight) 55%,var(--line));border-radius:8px;background:none;color:var(--insight);font-size:13px;font-weight:700;white-space:nowrap}
+.aibtn{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px;border:1px dashed color-mix(in oklab,var(--tagc) 55%,var(--line));border-radius:8px;background:none;color:var(--tagc);font-size:13px;font-weight:700;white-space:nowrap}
 .aibtn.wide{width:100%;justify-content:center;height:40px;margin:8px 0 2px;font-size:14px}
 .aibtn:disabled{opacity:.6}
 .imgs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
@@ -120,22 +120,24 @@ button:disabled{cursor:default}
 .mrow .ic{width:20px;height:20px;color:var(--mute);transition:transform .2s}
 .mrow[aria-expanded=true] .ic{transform:rotate(180deg)}
 .dlabel{font-size:13px;font-weight:700;color:var(--mute);margin:10px 2px 6px}
-.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 12px;margin-bottom:6px;cursor:pointer}
+.card{position:relative;--cbg:var(--card);background:var(--cbg);border:1px solid var(--line);border-radius:14px;padding:9px 12px;margin-bottom:6px;cursor:pointer;overflow:hidden}
+.card>.meta{margin:7px -12px -9px;padding:5px 12px 6px;background:color-mix(in oklab,var(--mute) 10%,var(--cbg));border-top:1px solid color-mix(in oklab,var(--mute) 16%,var(--cbg))}
+.card.pick>.meta{margin-left:-34px;padding-left:34px}
 .card:hover{border-color:color-mix(in oklab,var(--ink) 25%,var(--line))}
-.card.pick{padding-left:40px}
-.cbox{position:absolute;left:0;top:0;bottom:0;width:40px;border:0;background:none;display:grid;place-items:center;padding:0}
-.cbox span{width:20px;height:20px;border-radius:6px;border:1.5px solid color-mix(in oklab,var(--ink) 30%,var(--line));display:grid;place-items:center;color:transparent;background:var(--card)}
+.card.pick{padding-left:34px}
+.cbox{position:absolute;left:0;top:0;bottom:0;width:34px;border:0;background:none;display:grid;place-items:start center;padding:12px 0 0}
+.cbox span{width:17px;height:17px;border-radius:5px;border:1.5px solid color-mix(in oklab,var(--ink) 30%,var(--line));display:grid;place-items:center;color:transparent;background:var(--card)}
 .cbox[aria-checked=true] span{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.cbox .ic{width:14px;height:14px;stroke-width:3}
+.cbox .ic{width:12px;height:12px;stroke-width:3}
 .card.on{border-color:var(--ink)}
 .card.pinned{border-width:2px;margin-bottom:12px}
-.card.sub{margin-left:18px;border-style:dashed;background:color-mix(in oklab,var(--card) 55%,var(--bg))}
+.card.sub{margin-left:18px;border-style:dashed;--cbg:color-mix(in oklab,var(--card) 55%,var(--bg))}
 .subl{display:flex;align-items:center;gap:4px;margin:0 0 3px;font-size:13px;font-weight:700;color:var(--mute)}
 .subl .ic{width:13px;height:13px}
 .cm{display:flex;gap:10px;align-items:flex-start}
 .cb{flex:1}
 .tx{margin:0;font-size:16.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.card.is-star{background:var(--stbg);border-color:var(--stln)}
+.card.is-star{--cbg:var(--stbg);border-color:var(--stln)}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:1px 8px;margin-top:3px;font-size:13.5px;color:var(--mute)}
 .meta .ic{width:13px;height:13px}
 .mb{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
@@ -143,7 +145,7 @@ button:disabled{cursor:default}
 .ths{width:46px;height:46px;border-radius:8px;object-fit:cover;flex:none;background:var(--line)}
 .pill{display:inline-flex;align-items:center;gap:3px;font-weight:700;color:var(--c);white-space:nowrap}
 .star.on{color:var(--idea);fill:var(--sun);stroke:var(--idea)}
-.ctag{color:var(--insight);font-weight:700}
+.ctag{color:var(--tagc);font-weight:600}
 .bcard .bt{display:flex;align-items:center;gap:6px;font-size:16.5px}
 .bcard .bt .ic{color:var(--insight)}
 .bcard .bt span{margin-left:auto;color:var(--mute);font-size:14px}
@@ -189,7 +191,7 @@ nav button[aria-current=page] span.i{background:var(--sun)}
 .ptop .when{font-size:13px;color:var(--mute);flex:1;display:flex;align-items:center;gap:4px}
 .ptitle{font-size:20px;flex:1}
 .lkbtn .ic{width:15px;height:15px}
-.ed{width:100%;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px;font-size:17px;line-height:1.5;resize:vertical;min-height:96px}
+.ed{width:100%;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px;font-size:17px;line-height:1.5;resize:none;overflow:hidden;min-height:96px}
 .ed.ans{min-height:72px;font-size:16px;border-color:color-mix(in oklab,var(--q) 45%,var(--line))}
 .lbl{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
 .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -323,7 +325,7 @@ nav button[aria-current=page] span.i{background:var(--sun)}
 <script>
 {
 const DEMO=/*DEMO*/false;
-const BUILD=/*BUILD*/'20261211183618';
+const BUILD=/*BUILD*/'20261211201453';
 const SB_URL='https://kbzjmxnndyqxqigcbsvg.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtiempteG5uZHlxeHFpZ2Nic3ZnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5NzEzNzgsImV4cCI6MjExMTU0NzM3OH0.2aGc7CtojU0HloWgU5f82VtbX-O652rDX4InousqtvI';
 const DAY=864e5,TRASH_DAYS=30;
@@ -438,9 +440,9 @@ const pill=t=>`<span class="pill" style="--c:var(--${t})">${ico(T[t].i)}${T[t].n
 const card=(e,o={})=>{const on=sel.has(e.id),bs=bundlesOf(e).filter(b=>members(b).length>1),us=urls(e.x);
 return `<article class="card${e.star?' is-star':''}${o.pick?' pick':''}${o.pick&&on?' on':''}${o.sub?' sub':''}${o.pin?' pinned':''}" data-id="${e.id}" tabindex="0">
 ${o.pick?`<button class="cbox" data-pick="${e.id}" role="checkbox" aria-checked="${on}" aria-label="묶을 생각으로 고르기"><span>${ico(CHECK)}</span></button>`:''}${o.sub?`<p class="subl">${ico(LINK)}${esc(o.sub)}</p>`:''}${o.pin?`<p class="subl">${ico(LINK)}함께 묶을 생각을 골라요</p>`:''}
-<div class="cm"><div class="cb"><p class="tx"><span class="h">${esc(e.x)}</span></p>
-<div class="meta">${e.star?ico(STAR,'star on'):''}${pill(e.t)}<span>${o.date?dshort(e.at)+' ':''}${hm(e.at)}</span>${e.tags.map(t=>`<span class="ctag">#${esc(t)}</span>`).join('')}${bs.length?`<span class="mb">${ico(LINK)}${esc(bname(bs[0]))}${bs.length>1?` 외 ${bs.length-1}`:''}</span>`:''}${e.notes.length?`<span class="mb">${ico(TH)}${e.notes.length}</span>`:''}${us.length?`<span class="mb">${ico(GLOBE)}${esc(host(us[0]))}</span>`:''}${e.img.length>1?`<span class="mb">${ico(PHOTO)}${e.img.length}</span>`:''}${e.t==='q'&&e.ans?'<span class="mb qa">답 있음</span>':''}</div></div>
-${e.img.length?`<img class="ths" src="${esc(e.img[0])}" alt="">`:''}</div></article>`};
+<div class="cm"><div class="cb"><p class="tx">${esc(e.x)}</p></div>
+${e.img.length?`<img class="ths" src="${esc(e.img[0])}" alt="">`:''}</div>
+<div class="meta">${e.star?ico(STAR,'star on'):''}${pill(e.t)}<span>${o.date?dshort(e.at)+' ':''}${hm(e.at)}</span>${e.tags.map(t=>`<span class="ctag">#${esc(t)}</span>`).join('')}${bs.length?`<span class="mb">${ico(LINK)}${esc(bname(bs[0]))}${bs.length>1?` 외 ${bs.length-1}`:''}</span>`:''}${e.notes.length?`<span class="mb">${ico(TH)}${e.notes.length}</span>`:''}${us.length?`<span class="mb">${ico(GLOBE)}${esc(host(us[0]))}</span>`:''}${e.img.length>1?`<span class="mb">${ico(PHOTO)}${e.img.length}</span>`:''}${e.t==='q'&&e.ans?'<span class="mb qa">답 있음</span>':''}</div></article>`};
 const bcard=b=>{const ms=members(b).sort((x,y)=>y.at-x.at);return `<article class="card bcard" data-bid="${b.id}" tabindex="0"><div class="bt">${ico(LINK)}<b>${esc(bname(b))}</b><span>${ms.length}개</span></div>${ms.slice(0,3).map(e=>`<p class="bl"><span style="color:var(--${e.t})">${ico(T[e.t].i)}</span><em>${esc(e.x)}</em></p>`).join('')}</article>`};
 const byDay=list=>{let out='',last=null;for(const e of list){const k=dk(e.at);if(k!==last){out+=`<h3 class="dlabel">${dlabel(e.at)}</h3>`;last=k}out+=card(e)}return out};
 const miniRow=(e,extra='')=>`<li><button class="lnk" data-id="${e.id}"><span class="meta">${pill(e.t)}<span>${dlabel(e.at)}</span></span><span class="clamp">${esc(e.x)}</span></button>${extra}</li>`;
@@ -626,6 +628,7 @@ $('file-in').addEventListener('change',async ev=>{
 });
 $('imgv').addEventListener('click',()=>{$('imgv').classList.remove('on');$('imgv-i').removeAttribute('src')});
 
+const grow=t=>{t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'};
 function showSheet(){$('sheet').classList.add('on');$('sheet').setAttribute('aria-hidden','false')}
 function hideSheet(){$('sheet').classList.remove('on');$('sheet').setAttribute('aria-hidden','true')}
 function leaveItem(){if(cur&&!cur.x.trim())cur.x='(빈 생각)'}
@@ -652,8 +655,8 @@ ${e.notes.length?`<ol class="thread">${e.notes.map(n=>`<li><time>${ago(n.at)} ${
 ${bs.length?`<span class="lbl">묶음</span>${bs.map(b=>`<div class="bhead"><button class="bname" data-bid="${b.id}">${ico(LINK)}${esc(bname(b))}<span>${members(b).length}개</span></button><button class="btn s g" data-bout="${b.id}">빼기</button></div><ul class="mini">${members(b).filter(o=>o!==e).map(o=>miniRow(o)).join('')}</ul>`).join('')}`:''}
 <button class="del" data-act="del">이 생각 지우기</button>`;
   showSheet();fitMore();
-  const ex=$('ed-x');ex.addEventListener('input',()=>{e.x=ex.value;save()});
-  const ea=$('ed-a');if(ea)ea.addEventListener('input',()=>{const v=ea.value.trim();e.ans=v?{at:e.ans?e.ans.at:Date.now(),x:ea.value}:null;save()});
+  const ex=$('ed-x');grow(ex);ex.addEventListener('input',()=>{grow(ex);e.x=ex.value;save()});
+  const ea=$('ed-a');if(ea){grow(ea);ea.addEventListener('input',()=>grow(ea))}if(ea)ea.addEventListener('input',()=>{const v=ea.value.trim();e.ans=v?{at:e.ans?e.ans.at:Date.now(),x:ea.value}:null;save()});
   $('ed-n').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();addNote()}});
   $('panel').scrollTop=keep;
   if(focus)setTimeout(()=>{const f=$(focus);if(f)f.focus({preventScroll:true})},same?0:260);
