@@ -19,7 +19,7 @@
 --sun:light-dark(#ffd43b,#2a240d);--field:light-dark(#ffd43b,#16140c);
 --bg:light-dark(#fbfaf5,#131210);--card:light-dark(#ffffff,#1e1c17);
 --ink:light-dark(#17150f,#f3f0e6);--mute:light-dark(#6c6757,#a7a08e);
---line:light-dark(#e8e3d4,#302c23);--stbg:light-dark(#fdf5dc,#26220f);--stln:light-dark(#efdfa6,#4a4020);--tagc:light-dark(#7d7358,#b5ab91);--hl:light-dark(#ffe066,#6a5500);
+--line:light-dark(#e8e3d4,#302c23);--tagc:light-dark(#7d7358,#b5ab91);--hl:light-dark(#ffe066,#6a5500);
 --idea:light-dark(#b07d00,#ffd43b);--insight:light-dark(#2459d6,#7fa6ff);
 --aha:light-dark(#d9411f,#ff8566);--q:light-dark(#0b8a67,#45d3a6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -121,8 +121,12 @@ button:disabled{cursor:default}
 .mrow[aria-expanded=true] .ic{transform:rotate(180deg)}
 .dlabel{font-size:13px;font-weight:700;color:var(--mute);margin:10px 2px 6px}
 .card{position:relative;--cbg:var(--card);background:var(--cbg);border:1px solid var(--line);border-radius:14px;padding:9px 12px;margin-bottom:6px;cursor:pointer;overflow:hidden}
-.card>.meta{margin:7px -12px -9px;padding:5px 12px 6px;background:color-mix(in oklab,var(--mute) 10%,var(--cbg));border-top:1px solid color-mix(in oklab,var(--mute) 16%,var(--cbg))}
-.card.pick>.meta{margin-left:-34px;padding-left:34px}
+.card>.meta{flex-wrap:nowrap;align-items:flex-start;gap:8px;margin-top:7px;line-height:20px}
+.ti{flex:none;display:grid;place-items:center;width:20px;height:20px;color:color-mix(in oklab,var(--ink) 80%,var(--card))}
+.meta .ti .ic{width:18px;height:18px}
+.mt{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:0 7px;min-height:20px}
+.mr{flex:none;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.mr .star{width:14px;height:14px}
 .card:hover{border-color:color-mix(in oklab,var(--ink) 25%,var(--line))}
 .card.pick{padding-left:34px}
 .cbox{position:absolute;left:0;top:0;bottom:0;width:34px;border:0;background:none;display:grid;place-items:start center;padding:12px 0 0}
@@ -137,15 +141,14 @@ button:disabled{cursor:default}
 .cm{display:flex;gap:10px;align-items:flex-start}
 .cb{flex:1}
 .tx{margin:0;font-size:16.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.card.is-star{--cbg:var(--stbg);border-color:var(--stln)}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:1px 8px;margin-top:3px;font-size:13.5px;color:var(--mute)}
 .meta .ic{width:13px;height:13px}
 .mb{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
-.qa{color:var(--q);font-weight:700}
+.qa{color:var(--ink);font-weight:600}
 .ths{width:46px;height:46px;border-radius:8px;object-fit:cover;flex:none;background:var(--line)}
-.pill{display:inline-flex;align-items:center;gap:3px;font-weight:700;color:var(--c);white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:3px;font-weight:600;color:color-mix(in oklab,var(--ink) 80%,var(--card));white-space:nowrap}
 .star.on{color:var(--idea);fill:var(--sun);stroke:var(--idea)}
-.ctag{color:var(--tagc);font-weight:600}
+.ctag{color:var(--tagc);font-weight:500}
 .bcard .bt{display:flex;align-items:center;gap:6px;font-size:16.5px}
 .bcard .bt .ic{color:var(--insight)}
 .bcard .bt span{margin-left:auto;color:var(--mute);font-size:14px}
@@ -325,7 +328,7 @@ nav button[aria-current=page] span.i{background:var(--sun)}
 <script>
 {
 const DEMO=/*DEMO*/false;
-const BUILD=/*BUILD*/'20261211201453';
+const BUILD=/*BUILD*/'20261211210555';
 const SB_URL='https://kbzjmxnndyqxqigcbsvg.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtiempteG5uZHlxeHFpZ2Nic3ZnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5NzEzNzgsImV4cCI6MjExMTU0NzM3OH0.2aGc7CtojU0HloWgU5f82VtbX-O652rDX4InousqtvI';
 const DAY=864e5,TRASH_DAYS=30;
@@ -436,13 +439,14 @@ let tab='home',cur=null,curB=null,sheetMode=null,capType='idea',capStar=false,ca
 let aiFn=null,sug=[],sugBusy=false;
 const sel=new Set(),open=new Set([curMK]),more={cap:false,lib:false,ed:false},sumBusy=new Set();
 
+const tico=t=>`<span class="ti" role="img" title="${T[t].n}" aria-label="${T[t].n}">${ico(T[t].i)}</span>`;
 const pill=t=>`<span class="pill" style="--c:var(--${t})">${ico(T[t].i)}${T[t].n}</span>`;
 const card=(e,o={})=>{const on=sel.has(e.id),bs=bundlesOf(e).filter(b=>members(b).length>1),us=urls(e.x);
 return `<article class="card${e.star?' is-star':''}${o.pick?' pick':''}${o.pick&&on?' on':''}${o.sub?' sub':''}${o.pin?' pinned':''}" data-id="${e.id}" tabindex="0">
 ${o.pick?`<button class="cbox" data-pick="${e.id}" role="checkbox" aria-checked="${on}" aria-label="묶을 생각으로 고르기"><span>${ico(CHECK)}</span></button>`:''}${o.sub?`<p class="subl">${ico(LINK)}${esc(o.sub)}</p>`:''}${o.pin?`<p class="subl">${ico(LINK)}함께 묶을 생각을 골라요</p>`:''}
 <div class="cm"><div class="cb"><p class="tx">${esc(e.x)}</p></div>
 ${e.img.length?`<img class="ths" src="${esc(e.img[0])}" alt="">`:''}</div>
-<div class="meta">${e.star?ico(STAR,'star on'):''}${pill(e.t)}<span>${o.date?dshort(e.at)+' ':''}${hm(e.at)}</span>${e.tags.map(t=>`<span class="ctag">#${esc(t)}</span>`).join('')}${bs.length?`<span class="mb">${ico(LINK)}${esc(bname(bs[0]))}${bs.length>1?` 외 ${bs.length-1}`:''}</span>`:''}${e.notes.length?`<span class="mb">${ico(TH)}${e.notes.length}</span>`:''}${us.length?`<span class="mb">${ico(GLOBE)}${esc(host(us[0]))}</span>`:''}${e.img.length>1?`<span class="mb">${ico(PHOTO)}${e.img.length}</span>`:''}${e.t==='q'&&e.ans?'<span class="mb qa">답 있음</span>':''}</div></article>`};
+<div class="meta">${tico(e.t)}<span class="mt">${e.tags.map(t=>`<span class="ctag">#${esc(t)}</span>`).join('')}${bs.length?`<span class="mb">${ico(LINK)}${esc(bname(bs[0]))}${bs.length>1?` 외 ${bs.length-1}`:''}</span>`:''}${e.notes.length?`<span class="mb">${ico(TH)}${e.notes.length}</span>`:''}${us.length?`<span class="mb">${ico(GLOBE)}${esc(host(us[0]))}</span>`:''}${e.img.length>1?`<span class="mb">${ico(PHOTO)}${e.img.length}</span>`:''}${e.t==='q'&&e.ans?'<span class="mb qa">답 있음</span>':''}</span><span class="mr">${e.star?ico(STAR,'star on'):''}<span>${o.date?dshort(e.at)+' ':''}${hm(e.at)}</span></span></div></article>`};
 const bcard=b=>{const ms=members(b).sort((x,y)=>y.at-x.at);return `<article class="card bcard" data-bid="${b.id}" tabindex="0"><div class="bt">${ico(LINK)}<b>${esc(bname(b))}</b><span>${ms.length}개</span></div>${ms.slice(0,3).map(e=>`<p class="bl"><span style="color:var(--${e.t})">${ico(T[e.t].i)}</span><em>${esc(e.x)}</em></p>`).join('')}</article>`};
 const byDay=list=>{let out='',last=null;for(const e of list){const k=dk(e.at);if(k!==last){out+=`<h3 class="dlabel">${dlabel(e.at)}</h3>`;last=k}out+=card(e)}return out};
 const miniRow=(e,extra='')=>`<li><button class="lnk" data-id="${e.id}"><span class="meta">${pill(e.t)}<span>${dlabel(e.at)}</span></span><span class="clamp">${esc(e.x)}</span></button>${extra}</li>`;
