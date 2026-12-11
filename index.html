@@ -19,7 +19,7 @@
 --sun:light-dark(#ffd43b,#2a240d);--field:light-dark(#ffd43b,#16140c);
 --bg:light-dark(#fbfaf5,#131210);--card:light-dark(#ffffff,#1e1c17);
 --ink:light-dark(#17150f,#f3f0e6);--mute:light-dark(#6c6757,#a7a08e);
---line:light-dark(#e8e3d4,#302c23);--hl:light-dark(#ffe066,#6a5500);
+--line:light-dark(#e8e3d4,#302c23);--stbg:light-dark(#fdf5dc,#26220f);--stln:light-dark(#efdfa6,#4a4020);--hl:light-dark(#ffe066,#6a5500);
 --idea:light-dark(#b07d00,#ffd43b);--insight:light-dark(#2459d6,#7fa6ff);
 --aha:light-dark(#d9411f,#ff8566);--q:light-dark(#0b8a67,#45d3a6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -135,7 +135,7 @@ button:disabled{cursor:default}
 .cm{display:flex;gap:10px;align-items:flex-start}
 .cb{flex:1}
 .tx{margin:0;font-size:16.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.is-star .tx span.h{background:linear-gradient(transparent 56%,var(--hl) 56%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.card.is-star{background:var(--stbg);border-color:var(--stln)}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:1px 8px;margin-top:3px;font-size:13.5px;color:var(--mute)}
 .meta .ic{width:13px;height:13px}
 .mb{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
@@ -323,7 +323,7 @@ nav button[aria-current=page] span.i{background:var(--sun)}
 <script>
 {
 const DEMO=/*DEMO*/false;
-const BUILD=/*BUILD*/'20261211183009';
+const BUILD=/*BUILD*/'20261211183618';
 const SB_URL='https://kbzjmxnndyqxqigcbsvg.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtiempteG5uZHlxeHFpZ2Nic3ZnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5NzEzNzgsImV4cCI6MjExMTU0NzM3OH0.2aGc7CtojU0HloWgU5f82VtbX-O652rDX4InousqtvI';
 const DAY=864e5,TRASH_DAYS=30;
